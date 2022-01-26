@@ -23,3 +23,26 @@ That's it! You have a properly working EPCIS 1.2 repository running locally.
 It is also simple to deploy the repository in the Microsoft Azure cloud, a [Terraform script](https://raw.githubusercontent.com/FasTnT/epcis-ef-core/main/.terraform/main.tf) was created in order to do so very easily
 
 As of January 2022, you can run an instance of FasTnT EPCIS on Microsoft Azure cloud starting at around 18€ per month.
+
+## Docker image
+
+A Docker image is automatically generated at each release of the Repository.
+
+It is possible to deploy an instance of FasTnT EPCIS repository using a ```docker-compose.yml``` file like this one:
+
+```
+services:
+  epcis:
+    image: fastnt/epcis
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings:FasTnT.Database={{your connection string}}
+    ports:
+      - "5001:443"
+      - "5000:80"
+    volumes:
+      - ~/.aspnet/https:/root/.aspnet/https:ro
+```
+
+The running the ```docker-compose up``` command should install and run an EPCIS repository
