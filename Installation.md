@@ -33,13 +33,12 @@ It is possible to deploy an instance of FasTnT EPCIS repository using a ```docke
 ```
 services:
   epcis:
-    image: fastnt/epcis
+    image: ghcr.io/fastnt/epcis-ef-core/epcis:latest
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:80
       - ConnectionStrings:FasTnT.Database={{your connection string}}
     ports:
-      - "5001:443"
       - "5000:80"
     volumes:
       - ~/.aspnet/https:/root/.aspnet/https:ro
