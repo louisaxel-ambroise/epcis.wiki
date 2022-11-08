@@ -7,7 +7,7 @@
 
 ### Prerequisites
 
-FasTnT EPCIS relies on **.NET 6** and **SQL Server 2016** or newer.
+FasTnT EPCIS relies on **.NET 7** and **SQL Server 2016** or newer.
 
 ### Setup
 
