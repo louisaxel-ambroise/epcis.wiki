@@ -18,7 +18,7 @@ Setup FasTnT EPCIS repository is as easy as following these 2 steps:
 1. Clone the solution or download the latest release code, and open a terminal on the root folder;
 2. Start the repository with the command `$ dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --ConnectionStrings:FasTnT.Database "{your connectionstring}" --FasTnT.Database.Provider "{SQL provider}"`;
 
-e.g.: `$ dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --ConnectionStrings:FasTnT.Database "local.db" --FasTnT.Database.Provider "Sqlite"`
+e.g.: `$ dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --ConnectionStrings:FasTnT.Database "Data Source=local.db" --FasTnT.Database.Provider "Sqlite"`
 
 That's it! You have a properly working EPCIS repository running locally.
 
@@ -48,12 +48,12 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:80
-      - FasTnT.Database.Provider={{your provider}}
-      - ConnectionStrings:FasTnT.Database={{your connection string}}
+      - FasTnT.Database.Provider=Sqlite
+      - ConnectionStrings:FasTnT.Database=Data Source=local.db;
     ports:
       - "5000:80"
     volumes:
       - ~/.aspnet/https:/root/.aspnet/https:ro
 ```
 
-The running the ```$ docker-compose up``` command will install and run an EPCIS repository
+Then running the ```$ docker-compose up``` command will install and run an instance of the EPCIS repository listening on the HTTP port 5000
