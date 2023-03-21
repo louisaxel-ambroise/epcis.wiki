@@ -24,9 +24,11 @@ The websockets subscriptions are stored the same way as the other types of subsc
 
 The EPCIS specification allows the subscription to contain a `trigger` field instead of a schedule.
 
-The FasT&T repostory contains a trigger endpoint to run these subscriptions and send the results. The endpoint is:
+The FasT&T repository contains a trigger endpoint to run these subscriptions and send the results. The endpoint is:
 
 `GET {baseUrl}/v1_2/Trigger?triggers=value1;value2`
+
+**Note:** the trigger name `stream` allows to receive the events as soon as they are stored in the repository. It does not need to be triggered using the endpoint mentioned above.
 
 # Production environment
 
