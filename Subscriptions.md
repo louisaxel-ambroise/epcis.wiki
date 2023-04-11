@@ -12,26 +12,26 @@ The subscriptions are stored in the database in the `subscriptions` schema. The 
 
 ## How it works
 
-Each time a new request is stored in the repository, a trigger registers it for each active subscription. This way, the repository ensures that no request is omitted for any subscription, independently of the schedule or the concurrent processing of the capture requests.
-
-A background worker process periodically checks if any subscription trigger is due and, if so, filters the pending requests and tries to sends the results to the callback URLs.
+The subscriptions table hasa `[LastExecutedTime]` field that stores the date of the last execution of each subscription. Each time a subscription is executed, the data results are filtered using a `GE_recordTime` parameter and this field is then updated with the latest value used.
+To avoid to skip any captured events, this mechanism retrieves the event from [LastExecutedTime - 30s] and discards all the events already returned by the subscription.
+As 30 seconds is the default request timeout, this ensures that all the requests are returned by the subscriptions even if it takes a longer time to be captured.
 
 ### Websocket subscriptions
 
-The websockets subscriptions are stored the same way as the other types of subscriptions. They are deleted from the database as soon as the connection is closed, or automatically deleted after a restart (in case of a crash recovery for example), as the connection was obviously closed at that point.
+The websockets subscriptions are not stored in the database but are executed using the exact same mechanism as the persisted subscriptions.
 
 ### Triggered subscriptions
 
 The EPCIS specification allows the subscription to contain a `trigger` field instead of a schedule.
 
-The FasT&T repository contains a trigger endpoint to run these subscriptions and send the results. The endpoint is:
+FasT&T allows multiple values for the trigger field:
+ - `hourly`: returns the results at the beginning of every hour
+ - `daily`: returns the results at the beginning of every day
+ - `weekly`: returns the results at the beginning of every week (monday)
+ - `monthly`: returns the results at the beginning of every month
+ - `stream`: returns the results as soon as they are recorded in the repository
 
-`GET {baseUrl}/v1_2/Trigger?triggers=value1;value2`
+# Distributed environment
 
-**Note:** the trigger name `stream` allows to receive the events as soon as they are stored in the repository. It does not need to be triggered using the endpoint mentioned above.
-
-# Production environment
-
-This background worker process might not be suitable for a production environment where multiple instances of the repository are working in parallel.
-
-If that's your case and you externalize the processing of the subscriptions, you'll need to implement and register your own version of the `FasTnT.Application.Services.Subscriptions.ISubscriptionListener` interface.
+This background worker process might not be suitable for an environment where multiple instances of the repository are working in parallel.
+In that case it's recommended to host an external process that handles the subscription triggers/process.
