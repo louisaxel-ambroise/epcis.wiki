@@ -16,4 +16,4 @@ graph TD;
 
 - The default subscription implementation is done with a [background service](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-7.0) hosted in the Host project. This is fine for single-instance deployments but if you intend to use horizontal scaling of your deployment another implementation might have to be implemented.
 - v1.2 and 2.0 parser classes are totally separated. The XML parser/formatter might look very similar, but this way it is easier to totally disable any of the standard versions and make some changes in the model without affecting other functionalities.
-- The authentication is kept minimal. It's not the goal of this repository to manage user accounts and complex authentication. You're free to change it to whatever suits you needs.
+- The authentication is kept minimal using HTTP Basic authentication. It's not the goal of this repository to manage user accounts and complex authentication. You're free to change it to whatever suits you needs.
