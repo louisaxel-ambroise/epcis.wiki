@@ -13,12 +13,11 @@ FasTnT EPCIS relies on **.NET 7** and one of the following RDBMS:
 
 ### Setup
 
-Setup FasTnT EPCIS repository is as easy as following these 2 steps:
+Setup FasTnT EPCIS repository is as easy as following these 3 steps:
 
-1. Clone the solution or download the latest release code, and open a terminal on the root folder;
-2. Start the repository with the command `$ dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --ConnectionStrings:FasTnT.Database "{your connectionstring}" --FasTnT.Database.Provider "{SQL provider}"`;
-
-e.g.: `$ dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --ConnectionStrings:FasTnT.Database "Data Source=local.db" --FasTnT.Database.Provider "Sqlite"`
+1. Download the source code: $ git clone https://www.github.com/louisaxel-ambroise/epcis && cd epcis
+2. Apply database migrations: $ dotnet ef database update --project src/FasTnT.Host --connection "Data Source=fastnt.db;" -- --FasTnT.Database.Provider "Sqlite"
+3. Start the repository: $ dotnet run --project src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --connectionStrings:FasTnT.Database "Data Source=fastnt.db;" --FasTnT.Database.Provider "Sqlite"
 
 That's it! You have a properly working EPCIS repository running locally.
 
