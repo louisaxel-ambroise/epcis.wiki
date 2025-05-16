@@ -6,7 +6,7 @@ This section explains different ways to setup a basic instance of the FasT&T EPC
 
 ### Prerequisites
 
-FasTnT EPCIS relies on **.NET 7** and one of the following RDBMS:
+FasTnT EPCIS relies on **.NET 9** and one of the following RDBMS:
  - Sql Server (2016 or newer)
  - Postgresql 10 or newer
  - SQLite
